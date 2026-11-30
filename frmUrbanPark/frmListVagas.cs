@@ -64,7 +64,10 @@ namespace frmUrbanPark
                     cardSelecionado.IdVaga
                 );
 
-                frmEntrada.ShowDialog();
+                if(frmEntrada.ShowDialog() == DialogResult.OK)
+                {
+                    carregarDadosEMontarVisualizacao();
+                }
 
             }else
             {

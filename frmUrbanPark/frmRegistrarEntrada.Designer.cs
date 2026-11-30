@@ -288,6 +288,7 @@ namespace frmUrbanPark
             btnRegistrarEntrada.TabIndex = 4;
             btnRegistrarEntrada.Text = "Registrar Entrada";
             btnRegistrarEntrada.UseVisualStyleBackColor = false;
+            btnRegistrarEntrada.Click += btnRegistrarEntrada_Click;
             // 
             // btnCancelar
             // 
