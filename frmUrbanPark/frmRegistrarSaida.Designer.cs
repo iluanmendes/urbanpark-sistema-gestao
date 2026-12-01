@@ -423,6 +423,7 @@ namespace frmUrbanPark
             Name = "frmRegistrarSaida";
             StartPosition = FormStartPosition.CenterParent;
             Text = "UrbanPark - Registrar Saída";
+            Load += frmRegistrarSaida_Load;
             pnlCabecalho.ResumeLayout(false);
             pnlCabecalho.PerformLayout();
             grpDadosVeiculo.ResumeLayout(false);

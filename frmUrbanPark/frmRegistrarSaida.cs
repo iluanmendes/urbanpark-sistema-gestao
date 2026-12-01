@@ -1,4 +1,6 @@
-﻿using System;
+﻿using backUrbanPark.Model.DTO;
+using backUrbanPark.Repository;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -35,6 +37,32 @@ namespace frmUrbanPark
 
         private void mskPlacaveiculo_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
+
+        }
+
+        private void frmRegistrarSaida_Load(object sender, EventArgs e)
+        {
+
+            DadosSaidaVeiculo? dadosSaida = SaidaVeiculoRepository.BuscarMovimentacaoAbertaPorIdVaga(_idVaga);
+
+            if(dadosSaida == null)
+            {
+                MessageBox.Show("Movimentação não encontrada", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            mskPlacaveiculo.Text = dadosSaida.Placa;
+            txtNomeCliente.Text = dadosSaida.NomeCliente;
+            txtCorModelo.Text = $"{dadosSaida.Cor}/{dadosSaida.Modelo}";
+            txtNumeroVaga.Text = dadosSaida.NumeroVaga.ToString();
+            txtDtHoraEntrada.Text = dadosSaida.DataHoraEntrada.ToString();
+
+            /// 
+            dtInfoDtSaida.Value = DateTime.Now.Date;
+            dtInfoHrSaida.Value = DateTime.Today
+                .AddHours(DateTime.Now.Hour)
+                .AddMinutes(DateTime.Now.Minute);
+
 
         }
     }
