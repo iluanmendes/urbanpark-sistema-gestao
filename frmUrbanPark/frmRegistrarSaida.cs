@@ -12,12 +12,28 @@ namespace frmUrbanPark
 {
     public partial class frmRegistrarSaida : Form
     {
+        private string _numVaga;
+        private int _idVaga;
+
+
+
         public frmRegistrarSaida()
         {
             InitializeComponent();
         }
 
+        public frmRegistrarSaida(string numVaga, int idVaga) : this()
+        {
+            _numVaga = numVaga;
+            _idVaga = idVaga;
+        }
+
         private void btnBuscarPorPlaca_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void mskPlacaveiculo_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
 
         }

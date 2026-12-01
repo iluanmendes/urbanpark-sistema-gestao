@@ -23,10 +23,8 @@ namespace frmUrbanPark
             picLogo = new Label();
             lblTitulo = new Label();
             lblSubtitulo = new Label();
-            grpBuscarVeiculo = new GroupBox();
             lblPlacaVeiculo = new Label();
             mskPlacaveiculo = new MaskedTextBox();
-            btnBuscarPorPlaca = new Button();
             grpDadosVeiculo = new GroupBox();
             lblCliente = new Label();
             txtNomeCliente = new Label();
@@ -51,7 +49,6 @@ namespace frmUrbanPark
             btnRegistrarSaida = new Button();
             btnCancelar = new Button();
             pnlCabecalho.SuspendLayout();
-            grpBuscarVeiculo.SuspendLayout();
             grpDadosVeiculo.SuspendLayout();
             grpMovimentacao.SuspendLayout();
             grpCalculo.SuspendLayout();
@@ -101,55 +98,32 @@ namespace frmUrbanPark
             lblSubtitulo.TabIndex = 2;
             lblSubtitulo.Text = "Finaliza a movimentação e calcula o valor do estacionamento.";
             // 
-            // grpBuscarVeiculo
-            // 
-            grpBuscarVeiculo.Controls.Add(lblPlacaVeiculo);
-            grpBuscarVeiculo.Controls.Add(mskPlacaveiculo);
-            grpBuscarVeiculo.Controls.Add(btnBuscarPorPlaca);
-            grpBuscarVeiculo.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            grpBuscarVeiculo.ForeColor = Color.FromArgb(15, 65, 125);
-            grpBuscarVeiculo.Location = new Point(25, 145);
-            grpBuscarVeiculo.Name = "grpBuscarVeiculo";
-            grpBuscarVeiculo.Size = new Size(934, 110);
-            grpBuscarVeiculo.TabIndex = 1;
-            grpBuscarVeiculo.TabStop = false;
-            grpBuscarVeiculo.Text = "Buscar Veículo";
-            // 
             // lblPlacaVeiculo
             // 
             lblPlacaVeiculo.AutoSize = true;
             lblPlacaVeiculo.Font = new Font("Segoe UI", 12F);
             lblPlacaVeiculo.ForeColor = Color.Black;
-            lblPlacaVeiculo.Location = new Point(25, 48);
+            lblPlacaVeiculo.Location = new Point(21, 48);
             lblPlacaVeiculo.Name = "lblPlacaVeiculo";
-            lblPlacaVeiculo.Size = new Size(125, 21);
+            lblPlacaVeiculo.Size = new Size(46, 21);
             lblPlacaVeiculo.TabIndex = 0;
-            lblPlacaVeiculo.Text = "Placa do Veículo:";
+            lblPlacaVeiculo.Text = "Placa";
             // 
             // mskPlacaveiculo
             // 
+            mskPlacaveiculo.BackColor = Color.FromArgb(235, 239, 245);
+            mskPlacaveiculo.Enabled = false;
             mskPlacaveiculo.Font = new Font("Segoe UI", 14F);
-            mskPlacaveiculo.Location = new Point(195, 43);
+            mskPlacaveiculo.Location = new Point(146, 42);
             mskPlacaveiculo.Name = "mskPlacaveiculo";
-            mskPlacaveiculo.Size = new Size(245, 32);
+            mskPlacaveiculo.Size = new Size(275, 32);
             mskPlacaveiculo.TabIndex = 1;
-            // 
-            // btnBuscarPorPlaca
-            // 
-            btnBuscarPorPlaca.BackColor = Color.FromArgb(15, 95, 170);
-            btnBuscarPorPlaca.FlatStyle = FlatStyle.Flat;
-            btnBuscarPorPlaca.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnBuscarPorPlaca.ForeColor = Color.White;
-            btnBuscarPorPlaca.Location = new Point(465, 41);
-            btnBuscarPorPlaca.Name = "btnBuscarPorPlaca";
-            btnBuscarPorPlaca.Size = new Size(220, 38);
-            btnBuscarPorPlaca.TabIndex = 2;
-            btnBuscarPorPlaca.Text = "Buscar por Placa";
-            btnBuscarPorPlaca.UseVisualStyleBackColor = false;
-            btnBuscarPorPlaca.Click += btnBuscarPorPlaca_Click;
+            mskPlacaveiculo.MaskInputRejected += mskPlacaveiculo_MaskInputRejected;
             // 
             // grpDadosVeiculo
             // 
+            grpDadosVeiculo.Controls.Add(mskPlacaveiculo);
+            grpDadosVeiculo.Controls.Add(lblPlacaVeiculo);
             grpDadosVeiculo.Controls.Add(lblCliente);
             grpDadosVeiculo.Controls.Add(txtNomeCliente);
             grpDadosVeiculo.Controls.Add(lblCorModelo);
@@ -158,7 +132,7 @@ namespace frmUrbanPark
             grpDadosVeiculo.Controls.Add(txtNumeroVaga);
             grpDadosVeiculo.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             grpDadosVeiculo.ForeColor = Color.FromArgb(15, 65, 125);
-            grpDadosVeiculo.Location = new Point(25, 275);
+            grpDadosVeiculo.Location = new Point(22, 171);
             grpDadosVeiculo.Name = "grpDadosVeiculo";
             grpDadosVeiculo.Size = new Size(450, 270);
             grpDadosVeiculo.TabIndex = 2;
@@ -170,7 +144,7 @@ namespace frmUrbanPark
             lblCliente.AutoSize = true;
             lblCliente.Font = new Font("Segoe UI", 11F);
             lblCliente.ForeColor = Color.Black;
-            lblCliente.Location = new Point(20, 55);
+            lblCliente.Location = new Point(21, 105);
             lblCliente.Name = "lblCliente";
             lblCliente.Size = new Size(58, 20);
             lblCliente.TabIndex = 0;
@@ -182,7 +156,7 @@ namespace frmUrbanPark
             txtNomeCliente.BorderStyle = BorderStyle.FixedSingle;
             txtNomeCliente.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             txtNomeCliente.ForeColor = Color.Black;
-            txtNomeCliente.Location = new Point(145, 48);
+            txtNomeCliente.Location = new Point(146, 98);
             txtNomeCliente.Name = "txtNomeCliente";
             txtNomeCliente.Size = new Size(275, 35);
             txtNomeCliente.TabIndex = 1;
@@ -193,7 +167,7 @@ namespace frmUrbanPark
             lblCorModelo.AutoSize = true;
             lblCorModelo.Font = new Font("Segoe UI", 11F);
             lblCorModelo.ForeColor = Color.Black;
-            lblCorModelo.Location = new Point(20, 109);
+            lblCorModelo.Location = new Point(21, 159);
             lblCorModelo.Name = "lblCorModelo";
             lblCorModelo.Size = new Size(101, 20);
             lblCorModelo.TabIndex = 3;
@@ -203,7 +177,7 @@ namespace frmUrbanPark
             // 
             txtCorModelo.BackColor = Color.FromArgb(235, 239, 245);
             txtCorModelo.Font = new Font("Segoe UI", 11F);
-            txtCorModelo.Location = new Point(145, 105);
+            txtCorModelo.Location = new Point(146, 155);
             txtCorModelo.Name = "txtCorModelo";
             txtCorModelo.ReadOnly = true;
             txtCorModelo.Size = new Size(275, 27);
@@ -214,7 +188,7 @@ namespace frmUrbanPark
             lblVaga.AutoSize = true;
             lblVaga.Font = new Font("Segoe UI", 11F);
             lblVaga.ForeColor = Color.Black;
-            lblVaga.Location = new Point(20, 162);
+            lblVaga.Location = new Point(21, 212);
             lblVaga.Name = "lblVaga";
             lblVaga.Size = new Size(45, 20);
             lblVaga.TabIndex = 5;
@@ -226,7 +200,7 @@ namespace frmUrbanPark
             txtNumeroVaga.BorderStyle = BorderStyle.FixedSingle;
             txtNumeroVaga.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             txtNumeroVaga.ForeColor = Color.Black;
-            txtNumeroVaga.Location = new Point(145, 155);
+            txtNumeroVaga.Location = new Point(146, 205);
             txtNumeroVaga.Name = "txtNumeroVaga";
             txtNumeroVaga.Size = new Size(115, 35);
             txtNumeroVaga.TabIndex = 6;
@@ -242,7 +216,7 @@ namespace frmUrbanPark
             grpMovimentacao.Controls.Add(dtInfoHrSaida);
             grpMovimentacao.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             grpMovimentacao.ForeColor = Color.FromArgb(15, 65, 125);
-            grpMovimentacao.Location = new Point(495, 275);
+            grpMovimentacao.Location = new Point(492, 171);
             grpMovimentacao.Name = "grpMovimentacao";
             grpMovimentacao.Size = new Size(464, 190);
             grpMovimentacao.TabIndex = 3;
@@ -324,7 +298,7 @@ namespace frmUrbanPark
             grpCalculo.Controls.Add(lblValorAPagar);
             grpCalculo.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             grpCalculo.ForeColor = Color.FromArgb(15, 65, 125);
-            grpCalculo.Location = new Point(495, 480);
+            grpCalculo.Location = new Point(492, 376);
             grpCalculo.Name = "grpCalculo";
             grpCalculo.Size = new Size(464, 170);
             grpCalculo.TabIndex = 4;
@@ -409,7 +383,7 @@ namespace frmUrbanPark
             btnRegistrarSaida.FlatStyle = FlatStyle.Flat;
             btnRegistrarSaida.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnRegistrarSaida.ForeColor = Color.White;
-            btnRegistrarSaida.Location = new Point(565, 670);
+            btnRegistrarSaida.Location = new Point(562, 566);
             btnRegistrarSaida.Name = "btnRegistrarSaida";
             btnRegistrarSaida.Size = new Size(230, 45);
             btnRegistrarSaida.TabIndex = 5;
@@ -423,7 +397,7 @@ namespace frmUrbanPark
             btnCancelar.FlatStyle = FlatStyle.Flat;
             btnCancelar.Font = new Font("Segoe UI", 11F);
             btnCancelar.ForeColor = Color.Black;
-            btnCancelar.Location = new Point(815, 670);
+            btnCancelar.Location = new Point(812, 566);
             btnCancelar.Name = "btnCancelar";
             btnCancelar.Size = new Size(144, 45);
             btnCancelar.TabIndex = 6;
@@ -436,13 +410,12 @@ namespace frmUrbanPark
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(245, 246, 248);
             CancelButton = btnCancelar;
-            ClientSize = new Size(984, 741);
+            ClientSize = new Size(984, 643);
             Controls.Add(btnCancelar);
             Controls.Add(btnRegistrarSaida);
             Controls.Add(grpCalculo);
             Controls.Add(grpMovimentacao);
             Controls.Add(grpDadosVeiculo);
-            Controls.Add(grpBuscarVeiculo);
             Controls.Add(pnlCabecalho);
             Font = new Font("Segoe UI", 9F);
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -452,8 +425,6 @@ namespace frmUrbanPark
             Text = "UrbanPark - Registrar Saída";
             pnlCabecalho.ResumeLayout(false);
             pnlCabecalho.PerformLayout();
-            grpBuscarVeiculo.ResumeLayout(false);
-            grpBuscarVeiculo.PerformLayout();
             grpDadosVeiculo.ResumeLayout(false);
             grpDadosVeiculo.PerformLayout();
             grpMovimentacao.ResumeLayout(false);
@@ -469,11 +440,8 @@ namespace frmUrbanPark
         private System.Windows.Forms.Label picLogo;
         private System.Windows.Forms.Label lblTitulo;
         private System.Windows.Forms.Label lblSubtitulo;
-
-        private System.Windows.Forms.GroupBox grpBuscarVeiculo;
         private System.Windows.Forms.Label lblPlacaVeiculo;
         private System.Windows.Forms.MaskedTextBox mskPlacaveiculo;
-        private System.Windows.Forms.Button btnBuscarPorPlaca;
 
         private System.Windows.Forms.GroupBox grpDadosVeiculo;
         private System.Windows.Forms.Label lblCliente;
