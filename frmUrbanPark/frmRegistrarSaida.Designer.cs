@@ -33,6 +33,7 @@ namespace frmUrbanPark
             lblVaga = new Label();
             txtNumeroVaga = new Label();
             grpMovimentacao = new GroupBox();
+            btnAtualizarDtHora = new Button();
             lblDataHoraEntrada = new Label();
             txtDtHoraEntrada = new Label();
             lblDataSaida = new Label();
@@ -208,6 +209,7 @@ namespace frmUrbanPark
             // 
             // grpMovimentacao
             // 
+            grpMovimentacao.Controls.Add(btnAtualizarDtHora);
             grpMovimentacao.Controls.Add(lblDataHoraEntrada);
             grpMovimentacao.Controls.Add(txtDtHoraEntrada);
             grpMovimentacao.Controls.Add(lblDataSaida);
@@ -222,6 +224,16 @@ namespace frmUrbanPark
             grpMovimentacao.TabIndex = 3;
             grpMovimentacao.TabStop = false;
             grpMovimentacao.Text = "Movimentação";
+            // 
+            // btnAtualizarDtHora
+            // 
+            btnAtualizarDtHora.Location = new Point(331, 145);
+            btnAtualizarDtHora.Name = "btnAtualizarDtHora";
+            btnAtualizarDtHora.Size = new Size(87, 32);
+            btnAtualizarDtHora.TabIndex = 6;
+            btnAtualizarDtHora.Text = "Atualizar";
+            btnAtualizarDtHora.UseVisualStyleBackColor = true;
+            btnAtualizarDtHora.Click += btnAtualizarDtHora_Click;
             // 
             // lblDataHoraEntrada
             // 
@@ -328,6 +340,7 @@ namespace frmUrbanPark
             lblInfoTempoPermanencia.TabIndex = 1;
             lblInfoTempoPermanencia.Text = "--";
             lblInfoTempoPermanencia.TextAlign = ContentAlignment.MiddleRight;
+            lblInfoTempoPermanencia.Click += lblInfoTempoPermanencia_Click;
             // 
             // lblTarifaVigente
             // 
@@ -389,6 +402,7 @@ namespace frmUrbanPark
             btnRegistrarSaida.TabIndex = 5;
             btnRegistrarSaida.Text = "Registrar Saída";
             btnRegistrarSaida.UseVisualStyleBackColor = false;
+            btnRegistrarSaida.Click += btnRegistrarSaida_Click;
             // 
             // btnCancelar
             // 
@@ -470,5 +484,6 @@ namespace frmUrbanPark
 
         private System.Windows.Forms.Button btnRegistrarSaida;
         private System.Windows.Forms.Button btnCancelar;
+        private Button btnAtualizarDtHora;
     }
 }
